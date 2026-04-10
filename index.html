@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ian and Patrick - Space Dashboard</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.80);
+  z-index: -1;
+}
+
+header {
+  text-align: center;
+  padding: 25px;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+nav a {
+  color: #38bdf8;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.search {
+  text-align: center;
+  margin: 10px;
+}
+
+.search input {
+  padding: 10px;
+  width: 60%;
+  border-radius: 8px;
+  border: none;
+}
+
+/* sections */
+section {
+  padding: 20px;
+}
+
+/* grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* cards */
+.card {
+  background: rgba(15,23,42,0.92);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 18px #38bdf8;
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.card h3 {
+  text-align: center;
+  margin: 10px;
+}
+
+/* viewer */
+.viewer {
+  display: none;
+  margin-top: 20px;
+}
+
+.viewer iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.7;
+}
+</style>
+
+<script>
+function openLink(url) {
+  document.getElementById("viewer").style.display = "block";
+  document.getElementById("frame").src = url;
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function searchCards() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let cards = document.getElementsByClassName("card");
+
+  for (let i = 0; i < cards.length; i++) {
+    let text = cards[i].innerText.toLowerCase();
+    cards[i].style.display = text.includes(input) ? "block" : "none";
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+<header>🚀 Ian and Patrick</header>
+
+<nav>
+  <a href="#games">Games</a>
+  <a href="#study">Study</a>
+</nav>
+
+<div class="search">
+  <input id="search" onkeyup="searchCards()" placeholder="Search dashboard...">
+</div>
+
+<!-- GAMES -->
+<section id="games">
+  <h2>🎮 Game Launchpad</h2>
+
+  <div class="grid">
+
+    <div class="card" onclick="openLink('https://classic.minecraft.net')">
+      <img src="https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png">
+      <h3>Minecraft</h3>
+    </div>
+
+    <div class="card" onclick="openLink('https://poki.com')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Gamepad.svg">
+      <h3>Arcade Games</h3>
+    </div>
+
+    <div class="card" onclick="openLink('https://scratch.mit.edu')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Physics.svg">
+      <h3>Physics Sim</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- STUDY -->
+<section id="study">
+  <h2>📖 Study & Science Hub</h2>
+
+  <div class="grid">
+
+    <div class="card" onclick="openLink('https://www.biblegateway.com')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Bible.jpg">
+      <h3>Study Texts</h3>
+    </div>
+
+    <div class="card" onclick="openLink('https://www.nasa.gov')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg">
+      <h3>NASA Research</h3>
+    </div>
+
+    <div class="card" onclick="openLink('https://www.khanacademy.org')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Khan_Academy_logo_icon.svg">
+      <h3>Learning Hub</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIEWER -->
+<div id="viewer">
+  <h2>Viewer</h2>
+  <iframe id="frame"></iframe>
+</div>
+
+<footer>
+  🌌 Space STEM Dashboard — Ian and Patrick
+</footer>
+
+</body>
+</html>
